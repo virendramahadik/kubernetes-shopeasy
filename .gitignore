@@ -1,3 +1,4 @@
 # ignore any local kube config
 *.kubeconfig
 *.log
+minikube-linux-amd64
