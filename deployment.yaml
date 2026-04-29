@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shopeasy-app
+  namespace: shopeasy
+spec:
+  replicas: 3                        # 3 copies of the app
+  selector:
+    matchLabels:
+      app: shopeasy
+  template:
+    metadata:
+      labels:
+        app: shopeasy
+    spec:
+      containers:
+      - name: shopeasy-container
+        image: nginx:1.21            # using nginx as our sample app
+        ports:
+        - containerPort: 80
+        env:
+        - name: DB_URL               # from ConfigMap
+          valueFrom:
+            configMapKeyRef:
+              name: shopeasy-config
+              key: DB_URL
+        - name: DB_PORT              # from ConfigMap
+          valueFrom:
+            configMapKeyRef:
+              name: shopeasy-config
+              key: DB_PORT
+        - name: DB_PASSWORD          # from Secret
+          valueFrom:
+            secretKeyRef:
+              name: shopeasy-secret
+              key: DB_PASSWORD
+        volumeMounts:
+        - name: storage
+          mountPath: /usr/share/nginx/uploads   # where files are stored
+      volumes:
+      - name: storage
+        persistentVolumeClaim:
+          claimName: shopeasy-pvc

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shopeasy-config
+  namespace: shopeasy
+data:
+  DB_URL: "mysql-service.shopeasy.svc.cluster.local"
+  DB_PORT: "3306"
+  APP_ENV: "production"
